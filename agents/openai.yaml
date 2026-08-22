@@ -1,0 +1,4 @@
+interface:
+  display_name: "实验开发"
+  short_description: "以通用合同和项目 run-gate 管理可复现实验开发"
+  default_prompt: "使用 $experiment-development，按项目 AGENTS 和 run-gate adapter 将任务分为 explore、change 或 run。"
