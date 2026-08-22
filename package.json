@@ -1,10 +1,10 @@
 {
-  "name": "experiment-development-generic",
-  "version": "0.8.0",
-  "description": "Generic explore/change/run workflow for reproducible research and engineering experiments.",
+  "name": "experiment-development",
+  "version": "1.0.0",
+  "description": "Research Execution Loop for reproducible research and engineering experiments.",
   "license": "MIT",
   "bin": {
-    "experiment-development-generic": "bin/install.js"
+    "experiment-development": "bin/install.js"
   },
   "files": [
     "SKILL.md",
@@ -15,7 +15,7 @@
   "keywords": ["codex", "skill", "experiments", "reproducibility", "research"],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/haoshendong/experiment-development-generic.git"
+    "url": "git+https://github.com/haoshendong/experiment-development.git"
   },
   "engines": {
     "node": ">=18"

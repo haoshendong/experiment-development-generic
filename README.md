@@ -1,53 +1,49 @@
-# experiment-development-generic
+# experiment-development
 
-一个面向可复现实验的 Codex Skill，按副作用把工作分为 `explore`、`change` 和 `run`，并为正式运行提供合同、dry-run、机器预检、冻结和一次性授权边界。
+实验开发（experiment-development）是一个面向研究与工程实验的 Codex Skill。它用 Research Execution Loop 将问题、最小可判别测试、运行记录和科学结论连成可复用的迭代。
 
 ## 安装
 
-### 通过 GitHub 的 npx（当前可用）
+### 通过 GitHub 的 npx
+
+仓库上线后可使用：
 
 ```bash
-npx github:haoshendong/experiment-development-generic
+npx github:haoshendong/experiment-development
 ```
 
-### npm registry（发布后可用）
-
-```bash
-npx experiment-development-generic
-```
-
-默认安装到 `$CODEX_HOME/skills/experiment-development-generic`；如果没有设置 `CODEX_HOME`，则安装到 `~/.codex/skills/experiment-development-generic`。
+默认安装到 `$CODEX_HOME/skills/experiment-development`；如果没有设置 `CODEX_HOME`，则安装到 `~/.codex/skills/experiment-development`。若检测到旧目录 `experiment-development-generic`，安装器只警告，不会删除或覆盖它。
 
 也可以指定目录：
 
 ```bash
-npx github:haoshendong/experiment-development-generic ./skills/experiment-development-generic
+npx github:haoshendong/experiment-development ./skills/experiment-development
 ```
 
 ### 从源码安装
 
 ```bash
-git clone https://github.com/haoshendong/experiment-development-generic.git
-cp -R experiment-development-generic ~/.codex/skills/
+git clone https://github.com/haoshendong/experiment-development.git
+node experiment-development/bin/install.js
 ```
 
 安装后重启 Codex，使其重新加载 Skills。
 
 ## 使用边界
 
-- `explore`：只读调查，不能改变项目状态。
-- `change`：在单一 worktree 中修改代码、配置、文档或测试，只做聚焦验证与 smoke。
-- `run`：涉及求解器、外部模型、受控真值/标签或正式实验，必须由项目提供的 run-gate adapter 执行。
+- 从研究问题开始，先确认预期结果会改变什么决定，再建立最小的 Experiment Card。
+- 只在用户当前请求与项目现有权限已经覆盖的范围内实施、运行和分析；本 Skill 不扩大任何授权，也不新增名为 `authorize` 的步骤。
+- 运行后以 Run Capsule 保留可复现证据，再以 Scientific Check 界定能支持的科学结论。
 
-完整规则见 [`SKILL.md`](SKILL.md)，合同和检查模板见 [`references/`](references/)。
+完整规则见 [`SKILL.md`](SKILL.md)，模板见 [`references/`](references/)。
 
 ## 项目专用副本
 
-如果仓库包含自己的实验 Skill，应优先遵循项目副本和项目 run-gate adapter；本包不替代项目级规则。
+如果仓库包含自己的实验 Skill，应优先遵循项目副本；本包不替代项目级规则。
 
 ## 版本
 
-当前版本：`V0.8.0`。版本号遵循 `MAJOR.MINOR.PATCH`；Skill 文档中的 `V` 前缀用于人类可读标识。
+当前版本：`V1.0.0`，状态：`Active`。这是不兼容的 MAJOR 版本；静态、安装与独立四场景行为测试通过后生效。完整历史见 [`references/version-history.md`](references/version-history.md)。
 
 ## License
 
