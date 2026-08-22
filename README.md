@@ -6,7 +6,7 @@
 
 ### 通过 GitHub 的 npx
 
-仓库上线后可使用：
+可直接使用：
 
 ```bash
 npx github:haoshendong/experiment-development
