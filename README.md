@@ -4,7 +4,13 @@
 
 ## 安装
 
-### npm / npx（推荐）
+### 通过 GitHub 的 npx（当前可用）
+
+```bash
+npx github:haoshendong/experiment-development-generic
+```
+
+### npm registry（发布后可用）
 
 ```bash
 npx experiment-development-generic
@@ -15,7 +21,7 @@ npx experiment-development-generic
 也可以指定目录：
 
 ```bash
-npx experiment-development-generic ./skills/experiment-development-generic
+npx github:haoshendong/experiment-development-generic ./skills/experiment-development-generic
 ```
 
 ### 从源码安装
